@@ -3,8 +3,7 @@
 set -eu
 
 ARCH=$(uname -m)
-VERSION=$(pacman -Q lightzone | awk '{print $2; exit}') # example command to get version of application here
-export ARCH VERSION
+export ARCH
 export OUTPATH=./dist
 export ADD_HOOKS="self-updater.bg.hook"
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
@@ -20,8 +19,7 @@ quick-sharun \
 	/usr/bin/dcraw_lz         \
 	/usr/bin/java             \
 	/usr/share/java           \
-	/usr/lib/jvm/java*openjdk \
-	/usr/lib/libnss_mdns*_minimal.so*
+	/usr/lib/jvm/java*openjdk
 
 sed -i -e 's|usrdir=/usr|usrdir=$APPDIR|' ./AppDir/bin/lightzone
 
